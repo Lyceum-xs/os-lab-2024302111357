@@ -24,35 +24,9 @@ sys_wait(void)
 }
 
 uint64
-sys_read(void)
-{
-  int fd, n;
-  uint64 addr;
-  argint(0, &fd);
-  argaddr(1, &addr);
-  argint(2, &n);
-  if (fd != 0 || n < 0)
-    return (uint64)-1;
-  return consoleread(addr, n);
-}
-
-uint64
-sys_write(void)
-{
-  int fd, n;
-  uint64 addr;
-  argint(0, &fd);
-  argaddr(1, &addr);
-  argint(2, &n);
-  if ((fd != 1 && fd != 2) || n < 0)
-    return (uint64)-1;
-  return consolewrite(addr, n);
-}
-
-uint64
 sys_exec(void)
 {
-  char name[32];
+  char name[MAXPATH];
   if (argstr(0, name, sizeof(name)) < 0)
     return (uint64)-1;
   for (int i = 0; name[i]; i++)

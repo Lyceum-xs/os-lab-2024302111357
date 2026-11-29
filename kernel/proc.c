@@ -5,6 +5,7 @@
 #include "proc.h"
 #include "pagetable.h"
 #include "defs.h"
+#include "file.h"
 
 #define KSTACK_SIZE (1024 * LAB1_STACK_KB)
 #define STRIDE_SCALE (1000ULL << 32)
@@ -30,7 +31,43 @@ typedef char check_context_s11[__builtin_offsetof(struct context, s11) == 104 ? 
 static void
 forkret(void)
 {
-  release(&myproc()->lock);
+  static int first = 1;
+  struct proc *p = myproc();
+  release(&p->lock);
+  if (first) {
+    first = 0;
+    intr_on();
+#ifdef LAB6_SELFTEST
+    bio_selftest();
+#endif
+    fsinit(ROOTDEV);
+#ifdef LAB6_SELFTEST
+    log_selftest();
+#endif
+    begin_op();
+    p->cwd = namei("/");
+    end_op();
+    if (!p->cwd)
+      panic("root directory");
+    for (int fd = 0; fd < 2; fd++) {
+      struct file *f = filealloc();
+      if (!f)
+        panic("initial console");
+      f->type = FD_DEVICE;
+      f->major = CONSOLE;
+      f->readable = fd == 0;
+      f->writable = fd != 0;
+      p->ofile[fd] = f;
+    }
+    p->ofile[2] = filedup(p->ofile[1]);
+    char *argv[] = {"sh", 0};
+    int argc = kexec("/sh", argv);
+    if (argc < 0)
+      panic("disk /sh exec");
+    p->tf->a0 = argc;
+    printf("FS exec /sh from disk PASS\n");
+    dump_pagetable(p->pagetable);
+  }
   uint64 satp = prepare_return(myproc());
   uint64 entry = TRAMPOLINE + (uint64)(userret - trampoline);
   ((void (*)(uint64))entry)(satp);
@@ -133,17 +170,7 @@ userinit(void)
   if (!p)
     panic("userinit memory");
   initproc = p;
-  mycpu()->proc = p;
-  release(&p->lock);
-  char *argv[] = {"sh", 0};
-  int argc = kexec("sh", argv);
-  if (argc < 0)
-    panic("userinit exec");
-  p->tf->a0 = argc;
-  dump_pagetable(p->pagetable);
-  acquire(&p->lock);
   p->state = RUNNABLE;
-  mycpu()->proc = 0;
   release(&p->lock);
 }
 
@@ -291,6 +318,11 @@ kfork(void)
   child->tickets = parent->tickets;
   child->tickets_set = parent->tickets_set;
   child->stride = parent->stride;
+  for (int fd = 0; fd < NOFILE; fd++)
+    if (parent->ofile[fd])
+      child->ofile[fd] = filedup(parent->ofile[fd]);
+  if (parent->cwd)
+    child->cwd = idup(parent->cwd);
   int pid = child->pid;
   release(&child->lock);
   acquire(&wait_lock);
@@ -345,6 +377,18 @@ kexit(int status)
   struct proc *p = myproc();
   if (p == initproc)
     panic("initial shell exited");
+  for (int fd = 0; fd < NOFILE; fd++) {
+    if (p->ofile[fd]) {
+      fileclose(p->ofile[fd]);
+      p->ofile[fd] = 0;
+    }
+  }
+  if (p->cwd) {
+    begin_op();
+    iput(p->cwd);
+    p->cwd = 0;
+    end_op();
+  }
   acquire(&wait_lock);
   for (int i = 0; i < NPROC; i++) {
     if (proc_table[i].parent == p) {

@@ -1,0 +1,50 @@
+[
+  {
+    "stage": 0,
+    "boot_log_n": 0,
+    "replay": 0,
+    "content": "OLD-CONTENT",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  },
+  {
+    "stage": 1,
+    "boot_log_n": 0,
+    "replay": 0,
+    "content": "OLD-CONTENT",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  },
+  {
+    "stage": 2,
+    "boot_log_n": 0,
+    "replay": 0,
+    "content": "OLD-CONTENT",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  },
+  {
+    "stage": 3,
+    "boot_log_n": 2,
+    "replay": 1,
+    "content": "STAGE-3-COMMITTED",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  },
+  {
+    "stage": 4,
+    "boot_log_n": 2,
+    "replay": 1,
+    "content": "STAGE-4-COMMITTED",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  },
+  {
+    "stage": 5,
+    "boot_log_n": 2,
+    "replay": 1,
+    "content": "STAGE-5-COMMITTED",
+    "cleared_header": true,
+    "second_boot_unchanged": true
+  }
+]

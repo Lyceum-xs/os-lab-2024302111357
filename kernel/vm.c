@@ -212,6 +212,8 @@ kvminit(void)
       mappages(kernel_pagetable, text_end, PHYSTOP - text_end,
                text_end, PTE_R | PTE_W) < 0 ||
       mappages(kernel_pagetable, UART0, PGSIZE, UART0, PTE_R | PTE_W) < 0 ||
+      mappages(kernel_pagetable, VIRTIO0, PGSIZE, VIRTIO0, PTE_R | PTE_W) < 0 ||
+      mappages(kernel_pagetable, 0x100000, PGSIZE, 0x100000, PTE_R | PTE_W) < 0 ||
       mappages(kernel_pagetable, PLIC, 0x400000, PLIC, PTE_R | PTE_W) < 0 ||
       mappages(kernel_pagetable, TRAMPOLINE, PGSIZE, (uint64)trampoline,
                PTE_R | PTE_X) < 0)

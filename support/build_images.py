@@ -24,6 +24,8 @@ def link_script(kind, source, output):
     . = ALIGN(4096);
     kernel_text_end = .;""")
         text = replace_once(text, "kernel_end = .;", ". = ALIGN(4096);\n  kernel_end = .;")
+        text = replace_once(text, "  .bss : {", "  .bss : {\n    kernel_bss_start = .;")
+        text = replace_once(text, "*(.sbss*)", "*(.sbss*)\n    kernel_bss_end = .;")
     else:
         text = replace_once(text, "  .data :", "  . = ALIGN(4096);\n  user_writable = .;\n  .data :")
     text = replace_once(text, "*(.data .data.*)", "*(.data .data.*) *(.sdata .sdata.*)")

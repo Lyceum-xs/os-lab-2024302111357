@@ -83,6 +83,8 @@ struct proc {
   void *chan;
   struct context context;
   char name[16];
+  struct file *ofile[NOFILE];
+  struct inode *cwd;
 };
 
 extern struct proc proc_table[NPROC];

@@ -28,7 +28,7 @@ reserve_until(uint remaining)
 }
 
 static void
-release(uint n)
+restore_pages(uint n)
 {
   while (n)
     kfree(held[--n]);
@@ -79,14 +79,14 @@ vmselftest(void)
   check(kfreepages() == 1 && *walk(root, 0, 0) == saved, "map rollback balance");
   check(walk(root, 2UL << 30, 0) != 0, "old empty subtree preserved");
   check(!walk(root, (1UL << 30) - PGSIZE, 0), "new subtree reclaimed");
-  release(n);
+  restore_pages(n);
   printf("KTEST mapping-rollback PASS\n");
 
   n = reserve_until(3);
   check(uvmgrow(root, (1UL << 21) - PGSIZE, (1UL << 21) + 4 * PGSIZE) < 0,
         "growth must OOM");
   check(kfreepages() == 3 && *walk(root, 0, 0) == saved, "growth rollback balance");
-  release(n);
+  restore_pages(n);
 
   check(mappages(root, PGSIZE, PGSIZE, (uint64)sentinel, PTE_R | PTE_U) == 0,
         "readonly alias");
@@ -101,7 +101,7 @@ vmselftest(void)
 
   n = reserve_until(0);
   check(kalloc() == 0, "allocator OOM");
-  release(n);
+  restore_pages(n);
   check(kfreepages() == original, "exhaustion balance");
   printf("KTEST all PASS\n");
 }

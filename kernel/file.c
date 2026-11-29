@@ -56,6 +56,7 @@ filealloc(void)
   acquire(&ftable.lock);
   for (f = ftable.file; f < ftable.file + NFILE; f++) {
     if (f->ref == 0) {
+      memset(f, 0, sizeof(*f));
       f->ref = 1;
       release(&ftable.lock);
       return f;
@@ -108,6 +109,7 @@ filestat(struct file *f, uint64 addr)
 {
   struct proc *p = myproc();
   struct stat st;
+  memset(&st, 0, sizeof(st));
 
   if (f->type == FD_INODE || (f->type == FD_DEVICE && f->ip != 0)) {
     ilock(f->ip);

@@ -1,0 +1,119 @@
+python3 support/test_lab1.py
+PRINTF PASS integers strings hex percent and incomplete format
+BANNER PASS exact bytes and five malformed protocol-1 boundaries
+python3 support/test_lab2.py
+PASS badecall: TEST-1 PASS: unknown syscalls all return -1
+
+LAB2 personal edge tests PASS
+python3 support/test_lab3.py
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab3-tests-1mu6rt14
+PASS boot and lab1 Banner bytes
+PASS dump ABI, segment permissions and two guard pages
+PASS Ctrl-P dump replay (free=32502)
+PASS hi: hi: user program running, pid=2
+
+PASS badecall: TEST-1 PASS: unknown syscalls all return -1
+
+PASS badaccess TEST-3a and TEST-3b
+PASS vmguard: VMGUARD PASS pages=2 reads+writes killed
+
+PASS cross-page write/read/exec/wait and invalid pointers
+PASS memcap: TEST-4 PASS: OOM returned error after 2026 chunks; existing alloc intact; kernel alive
+
+PASS memcap: TEST-4 PASS: OOM returned error after 2026 chunks; existing alloc intact; kernel alive
+
+PASS vmstress: VMSTRESS PASS fork exec shrink rollback capacity=132833280
+
+PASS page conservation after fork/exec/exit/OOM (free=32502)
+PASS hi: hi: user program running, pid=4
+
+PASS badecall: TEST-1 PASS: unknown syscalls all return -1
+
+PASS timer preemption: spin keeps running while sh reads and executes
+LAB3 all PASS
+python3 support/test_lab4.py
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab4-tests-x3gwbsul
+PASS boot and Banner
+PASS bench: PASS: bench
+PASS timer preemption: ABBBAAAAABBBBBBAAAAAABBBBBBAAAAB
+PASS schededge: PASS: schededge
+PASS stride_test: PASS: stride
+PASS stride_cases: PASS: stride_cases
+PASS hi: hi: user program running, pid=124
+PASS badecall: TEST-1 PASS: unknown syscalls all return -1
+PASS lab3 badaccess regression
+PASS page conservation (free=32502)
+RESULT avg_fork_wait = 3290
+RESULT concurrent_children = 8
+RESULT stride_ratio = 74:216
+RESULT fixed_share = 30:88
+RESULT changed_share = 86:28
+LAB4 all PASS
+python3 support/test_lab5.py
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab5-tests-rwhjyzoz
+PASS zerocopy: T5-1 PASS: fork-immediately-exec ~zero copy
+
+PASS cowpair: T5-2 PASS: pair-write exact 2 copies, data isolated
+
+PASS echo hi: T5-3 PASS: argc=2 argv[0]=echo aligned
+
+PASS echo: T5-3 PASS: argc=1 argv[0]=echo aligned
+
+PASS echo alpha beta: T5-3 PASS: argc=3 argv[0]=echo aligned
+
+PASS cowtest: COWTEST all PASS shared=0
+
+PASS bench: PASS: bench
+
+PASS hi: hi: user program running, pid=140
+
+PASS exact copies: zerocopy=1, cowpair=2
+PASS page conservation free=32502
+LAB5 all PASS
+python3 support/test_lab6.py
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab6-tests-7i2lzx44
+PASS fstest: FSTEST all PASS
+
+PASS fstest: FSTEST all PASS
+
+PASS exact disk block/inode conservation after repeated fstest: {'inodes': 27, 'allocated_blocks': 266, 'log_n': 0}
+PASS fsstress: T1 PASS: concurrent rw + link/unlink consistent
+
+PASS echo hi: T5-3 PASS: argc=2 argv[0]=echo aligned
+
+PASS fsstress on-disk ownership: {'inodes': 29, 'allocated_blocks': 270, 'log_n': 0}
+PASS cat crashfile: OLD-CONTENT
+
+PASS cat crashfile: OLD-CONTENT
+
+PASS crash stage=0 n=0 replay=0: OLD-CONTENT
+PASS cat crashfile: OLD-CONTENT
+
+PASS cat crashfile: OLD-CONTENT
+
+PASS crash stage=1 n=0 replay=0: OLD-CONTENT
+PASS cat crashfile: OLD-CONTENT
+
+PASS cat crashfile: OLD-CONTENT
+
+PASS crash stage=2 n=0 replay=0: OLD-CONTENT
+PASS cat crashfile: STAGE-3-COMMITTED
+
+PASS cat crashfile: STAGE-3-COMMITTED
+
+PASS crash stage=3 n=2 replay=1: STAGE-3-COMMITTED
+PASS cat crashfile: STAGE-4-COMMITTED
+
+PASS cat crashfile: STAGE-4-COMMITTED
+
+PASS crash stage=4 n=2 replay=1: STAGE-4-COMMITTED
+PASS cat crashfile: STAGE-5-COMMITTED
+
+PASS cat crashfile: STAGE-5-COMMITTED
+
+PASS crash stage=5 n=2 replay=1: STAGE-5-COMMITTED
+LAB6 all PASS
+python3 support/inject_uart.py --tree . --script support/storm.txt --log inject_uart.log
+boot ok
+EXPECT 'BUFSTORM lines=4': PASS
+log → inject_uart.log;EXPECT 失败 0 条

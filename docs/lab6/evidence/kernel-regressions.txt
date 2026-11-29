@@ -1,0 +1,773 @@
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make EXTRA_CFLAGS=-DLAB3_SELFTEST all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB3_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53
+python3 support/test_lab3.py --kernel-only
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab3-tests-8z2_q_3k
+PASS boot and lab1 Banner bytes
+PASS allocator, mapping and growth rollback kernel tests
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make EXTRA_CFLAGS=-DLAB4_SELFTEST all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB4_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53
+python3 support/test_lab4.py --kernel-only
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab4-tests-vq6nbb6z
+PASS boot and Banner
+PASS named defaults, overrides, inheritance and pass normalization
+LAB4 all PASS
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make EXTRA_CFLAGS=-DLAB5_SELFTEST all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP -DLAB5_SELFTEST -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53
+python3 support/test_lab5.py --kernel-only
+Logs: /var/folders/q3/87k5ft092y78xv18kjbhkx240000gp/T/oslab5-tests-u21ki8wp
+PASS echo hi: T5-3 PASS: argc=2 argv[0]=echo aligned
+
+EXECSTACK argc=2 sp=0x4fc0 argv0=0x4ff0 argv1=0x4fe0 sentinel=0x0
+PASS actual argv pointers, sentinel, padding and strings
+PASS page conservation free=32437
+LAB5 all PASS
+/Library/Developer/CommandLineTools/usr/bin/make clean
+rm -f kernel/*.o kernel/*.d kernel/kernel kernel/kernel-sv39.ld kernel/userimg.S user/usys.S user/_* mkfs/mkfs fs.img
+rm -rf user-flat
+/Library/Developer/CommandLineTools/usr/bin/make all
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/entry.o kernel/entry.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/start.o kernel/start.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/uart.o kernel/uart.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/vmtest.o kernel/vmtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/cowtest.o kernel/cowtest.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/log.o kernel/log.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -include kernel/crash_compat.h -Ikernel -c -o kernel/crash.o kernel/crash.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/fs.o kernel/fs.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -Ikernel -c -o kernel/sysfile.o kernel/sysfile.c
+python3 support/build_images.py linker kernel kernel/kernel.ld kernel/kernel-sv39.ld
+riscv64-unknown-elf-ld -T kernel/kernel-sv39.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/main.o kernel/string.o kernel/console.o kernel/printf.o kernel/uart.o kernel/plic.o kernel/trap.o kernel/proc.o kernel/syscall.o kernel/sysproc.o kernel/exec.o kernel/trampoline.o kernel/swtch.o kernel/kernelvec.o kernel/kalloc.o kernel/vm.o kernel/vmtest.o kernel/spinlock.o kernel/cowtest.o kernel/bio.o kernel/log.o kernel/sleeplock.o kernel/virtio_disk.o kernel/crash.o kernel/fs.o kernel/file.o kernel/sysfile.o
+cc -Wall -Werror -I. -o mkfs/mkfs mkfs/mkfs.c
+mkdir -p user-flat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Dgets=sh_gets -c -o user-flat/sh.o user/sh.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ulib.o user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/printf.o user/printf.c
+perl user/usys.pl > user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/usys.o user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/common.o user/common.c
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/sh_input.o user/sh_input.c
+python3 support/build_images.py linker user user/user.ld user-flat/user-sv39.ld
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/sh.elf user-flat/sh.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/sh.elf user/_sh
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/hi.o user/hi.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/hi.elf user-flat/hi.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/hi.elf user/_hi
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/spin.o user/spin.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/spin.elf user-flat/spin.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/spin.elf user/_spin
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badecall.o tests/badecall.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badecall.elf user-flat/badecall.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badecall.elf user/_badecall
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bufstorm.o tests/bufstorm.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bufstorm.elf user-flat/bufstorm.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bufstorm.elf user/_bufstorm
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/badaccess.o support/tests/badaccess.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/badaccess.elf user-flat/badaccess.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/badaccess.elf user/_badaccess
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/memcap.o support/tests/memcap.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/memcap.elf user-flat/memcap.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/memcap.elf user/_memcap
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmguard.o tests/vmguard.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmguard.elf user-flat/vmguard.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmguard.elf user/_vmguard
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmcopy.o tests/vmcopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmcopy.elf user-flat/vmcopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmcopy.elf user/_vmcopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmstress.o tests/vmstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmstress.elf user-flat/vmstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmstress.elf user/_vmstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/vmconcurrent.o tests/vmconcurrent.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/vmconcurrent.elf user-flat/vmconcurrent.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/vmconcurrent.elf user/_vmconcurrent
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/bench.o user/bench.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/bench.elf user-flat/bench.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/bench.elf user/_bench
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/lottery_test.o user/lottery_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/lottery_test.elf user-flat/lottery_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/lottery_test.elf user/_lottery_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_test.o user/stride_test.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_test.elf user-flat/stride_test.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_test.elf user/_stride_test
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/alt.o tests/alt.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/alt.elf user-flat/alt.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/alt.elf user/_alt
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/stride_cases.o tests/stride_cases.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/stride_cases.elf user-flat/stride_cases.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/stride_cases.elf user/_stride_cases
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/schededge.o tests/schededge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/schededge.elf user-flat/schededge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/schededge.elf user/_schededge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/ioedge.o tests/ioedge.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/ioedge.elf user-flat/ioedge.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/ioedge.elf user/_ioedge
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/zerocopy.o user/zerocopy.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/zerocopy.elf user-flat/zerocopy.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/zerocopy.elf user/_zerocopy
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -Wno-unused-variable -c -o user-flat/cowpair.o user/cowpair.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowpair.elf user-flat/cowpair.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowpair.elf user/_cowpair
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/echo.o user/echo.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/echo.elf user-flat/echo.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/echo.elf user/_echo
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cowtest.o user/cowtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cowtest.elf user-flat/cowtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cowtest.elf user/_cowtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fsstress.o user/fsstress.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fsstress.elf user-flat/fsstress.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fsstress.elf user/_fsstress
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/cat.o user/cat.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/cat.elf user-flat/cat.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/cat.elf user/_cat
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/crashtest.o user/crashtest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/crashtest.elf user-flat/crashtest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/crashtest.elf user/_crashtest
+riscv64-unknown-elf-gcc -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector -fno-pie -msmall-data-limit=0 -MMD -MP  -I. -Iuser -DSID=2024302111357UL -c -o user-flat/fstest.o user/fstest.c
+riscv64-unknown-elf-ld -T user-flat/user-sv39.ld -o user-flat/fstest.elf user-flat/fstest.o user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
+riscv64-unknown-elf-objcopy -S user-flat/fstest.elf user/_fstest
+./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_vmguard user/_vmcopy user/_vmstress user/_vmconcurrent user/_bench user/_lottery_test user/_stride_test user/_alt user/_stride_cases user/_schededge user/_ioedge user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_fsstress user/_cat user/_crashtest user/_fstest
+nmeta 54 (boot, super, log blocks 38, inode blocks 13, bitmap blocks 1) blocks 1946 total 2000
+balloc: first 266 blocks have been allocated
+balloc: write bitmap block at sector 53

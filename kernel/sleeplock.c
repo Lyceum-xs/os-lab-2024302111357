@@ -26,25 +26,34 @@ initsleeplock(struct sleeplock *lk, char *name)
 void
 acquiresleep(struct sleeplock *lk)
 {
-  // TODO(lab6-stage1):
+  // sleep 原子释放内部自旋锁，返回时重新持有它。
   // 1. 获取内部自旋锁 &lk->lk；
   // 2. 用 while 循环检查 lk->locked：若已被占用，调用 sleep(lk, &lk->lk) 休眠等待；
   // 3. 将 lk->locked 置 1，记录 lk->pid = myproc()->pid；
   // 4. 释放内部自旋锁 &lk->lk。
-  (void)lk;
-  panic("TODO(lab6): acquiresleep");
+  acquire(&lk->lk);
+  while (lk->locked)
+    sleep(lk, &lk->lk);
+  lk->locked = 1;
+  lk->pid = myproc()->pid;
+  release(&lk->lk);
 }
 
 void
 releasesleep(struct sleeplock *lk)
 {
-  // TODO(lab6-stage1):
+  // 修改条件与通知等待者使用同一个内部锁。
   // 1. 获取内部自旋锁 &lk->lk；
   // 2. 清零 lk->locked 与 lk->pid；
   // 3. 调用 wakeup(lk) 唤醒等待该睡眠锁的进程；
   // 4. 释放内部自旋锁 &lk->lk。
-  (void)lk;
-  panic("TODO(lab6): releasesleep");
+  acquire(&lk->lk);
+  if (!lk->locked || lk->pid != myproc()->pid)
+    panic("releasesleep owner");
+  lk->locked = 0;
+  lk->pid = 0;
+  wakeup(lk);
+  release(&lk->lk);
 }
 
 int

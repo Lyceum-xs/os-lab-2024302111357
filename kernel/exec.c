@@ -5,48 +5,78 @@
 #include "proc.h"
 #include "pagetable.h"
 #include "defs.h"
-
-struct uprog {
-  uint64 start, end, entry, writable, mem_end;
-  char name[32];
-};
-extern const struct uprog _uprog_table[];
+#include "elf.h"
+#include "file.h"
+#include "stat.h"
 
 int
 kexec(const char *name, char *const argv[])
 {
   struct proc *p = myproc();
-  const struct uprog *image;
-  for (image = _uprog_table; image->start; image++)
-    if (!strcmp(image->name, name))
-      break;
-  if (!image->start || image->end < image->start ||
-      image->end - image->start > image->mem_end ||
-      image->writable % PGSIZE || image->entry >= image->writable ||
-      image->mem_end > PHYSTOP - KERNBASE)
+  pagetable_t table = 0;
+  struct inode *ip = 0;
+  struct elfhdr elf;
+  uint64 image_end = 0;
+  begin_op();
+  ip = namei((char *)name);
+  if (!ip) {
+    end_op();
     return -1;
-
-  pagetable_t table = uvmcreate((uint64)p->tf);
-  if (!table)
-    return -1;
-  uint64 bytes = image->end - image->start;
-  uint64 image_end = PGROUNDUP(image->mem_end);
-  for (uint64 a = 0; a < image_end; a += PGSIZE) {
-    void *page = kalloc();
-    if (!page)
-      goto fail;
-    if (a < bytes) {
-      uint64 n = bytes - a;
-      if (n > PGSIZE)
-        n = PGSIZE;
-      memcpy(page, (void *)(image->start + a), n);
-    }
-    int perm = PTE_R | PTE_U | (a < image->writable ? PTE_X : PTE_W);
-    if (mappages(table, a, PGSIZE, (uint64)page, perm) < 0) {
-      kfree(page);
-      goto fail;
-    }
   }
+  ilock(ip);
+  if (ip->type != T_FILE || readi(ip, 0, (uint64)&elf, 0, sizeof(elf)) != sizeof(elf) ||
+      elf.magic != ELF_MAGIC || elf.elf[0] != 2 || elf.elf[1] != 1 || elf.elf[2] != 1 ||
+      elf.type != 2 || elf.machine != 243 || elf.version != 1 || elf.ehsize != sizeof(elf) ||
+      elf.phentsize != sizeof(struct proghdr) || !elf.phnum || elf.phoff > ip->size ||
+      (uint64)elf.phnum * sizeof(struct proghdr) > ip->size - elf.phoff)
+    goto fail;
+  table = uvmcreate((uint64)p->tf);
+  if (!table)
+    goto fail;
+  for (uint i = 0; i < elf.phnum; i++) {
+    struct proghdr ph;
+    if (readi(ip, 0, (uint64)&ph, elf.phoff + i * sizeof(ph), sizeof(ph)) != sizeof(ph))
+      goto fail;
+    if (ph.type != ELF_PROG_LOAD)
+      continue;
+    if (ph.memsz < ph.filesz || ph.vaddr % PGSIZE || ph.vaddr < image_end ||
+        ph.vaddr > PHYSTOP - KERNBASE || ph.memsz > PHYSTOP - KERNBASE - ph.vaddr ||
+        ph.off > ip->size || ph.filesz > ip->size - ph.off ||
+        (ph.flags & ~7U) || !(ph.flags & ELF_PROG_FLAG_READ) ||
+        ((ph.flags & ELF_PROG_FLAG_WRITE) && (ph.flags & ELF_PROG_FLAG_EXEC)))
+      goto fail;
+    if (!ph.memsz)
+      continue;
+    int perm = PTE_U | PTE_R;
+    if (ph.flags & ELF_PROG_FLAG_EXEC)
+      perm |= PTE_X;
+    if (ph.flags & ELF_PROG_FLAG_WRITE)
+      perm |= PTE_W;
+    uint64 end = ph.vaddr + ph.memsz;
+    for (uint64 va = ph.vaddr; va < end; va += PGSIZE) {
+      void *page = kalloc();
+      if (!page)
+        goto fail;
+      if (mappages(table, va, PGSIZE, (uint64)page, perm) < 0) {
+        kfree(page);
+        goto fail;
+      }
+      uint64 offset = va - ph.vaddr;
+      if (offset < ph.filesz) {
+        uint64 n = ph.filesz - offset;
+        if (n > PGSIZE)
+          n = PGSIZE;
+        if (readi(ip, 0, (uint64)page, ph.off + offset, n) != n)
+          goto fail;
+      }
+    }
+    image_end = PGROUNDUP(end);
+  }
+  if (!image_end || elf.entry % 2 || !userpa(table, elf.entry, PTE_X))
+    goto fail;
+  iunlockput(ip);
+  ip = 0;
+  end_op();
   uint64 stack_base = image_end + LAB3_GUARD_PAGES * PGSIZE;
   uint64 stack_top = stack_base + USERSTACK * PGSIZE;
   if (uvmgrow(table, stack_base, stack_top) < 0)
@@ -78,10 +108,13 @@ kexec(const char *name, char *const argv[])
   p->pagetable = table;
   p->sz = p->heap_base = stack_top;
   memset(p->tf, 0, sizeof(*p->tf));
-  p->tf->epc = image->entry;
+  p->tf->epc = elf.entry;
   p->tf->sp = sp;
   p->tf->a1 = sp;
   memset(p->name, 0, sizeof(p->name));
+  for (const char *s = name; *s; s++)
+    if (*s == '/')
+      name = s + 1;
   uint n = strlen(name);
   if (n >= sizeof(p->name))
     n = sizeof(p->name) - 1;
@@ -103,6 +136,10 @@ kexec(const char *name, char *const argv[])
 #endif
   return argc;
 fail:
+  if (ip) {
+    iunlockput(ip);
+    end_op();
+  }
   uvmfree(table);
   return -1;
 }

@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import re
 import selectors
+import shutil
 import subprocess
 import tempfile
 import time
@@ -13,13 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Qemu:
-    def __init__(self, logs, name):
+    def __init__(self, logs, name, disk=None):
         self.data = bytearray()
         self.cursor = 0
         self.log = (logs / f"{name}.serial.log").open("wb")
+        if disk is None:
+            disk = logs / f"{name}.img"
+            shutil.copy2(ROOT / "fs.img", disk)
         self.proc = subprocess.Popen([
             "qemu-system-riscv64", "-machine", "virt", "-bios", "none",
             "-kernel", "kernel/kernel", "-m", "128M", "-smp", "1", "-nographic",
+            "-global", "virtio-mmio.force-legacy=false",
+            "-drive", f"file={disk},if=none,format=raw,id=x0",
+            "-device", "virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0",
             "-d", "int", "-D", str(logs / f"{name}.int.log")
         ], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, bufsize=0)

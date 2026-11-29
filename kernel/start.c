@@ -12,6 +12,7 @@ start(void)
   uint64 x;
 
   w_mie(0);
+  intr_off();
   x = r_mstatus();
   x &= ~MSTATUS_MPP_MASK;
   x |= MSTATUS_MPP_S;

@@ -33,13 +33,23 @@ argstr(int n, char *buf, int max)
   return copyinstr(myproc()->pagetable, buf, addr, max);
 }
 
+int argint_value(int n)
+{
+  int value = -1;
+  argint(n, &value);
+  return value;
+}
+
 uint64 sys_fork(void), sys_exit(void), sys_wait(void), sys_read(void);
 uint64 sys_write(void), sys_exec(void), sys_getpid(void), sys_sbrk(void);
 uint64 sys_pause(void), sys_kill(void), sys_uptime(void);
 uint64 sys_schedstat(void), sys_time_rdtime(void), sys_setickets(void);
 
 extern uint64 sys_pmc(void);
-static uint64 (*syscalls[27])(void) = {
+uint64 sys_open(void), sys_close(void), sys_fstat(void), sys_dup(void);
+uint64 sys_link(void), sys_unlink(void), sys_mkdir(void), sys_chdir(void);
+uint64 sys_mknod(void), sys_sync(void), sys_crash_at(void);
+static uint64 (*syscalls[28])(void) = {
   [SYS_fork] = sys_fork,
   [SYS_exit] = sys_exit,
   [SYS_wait] = sys_wait,
@@ -55,6 +65,17 @@ static uint64 (*syscalls[27])(void) = {
   [SYS_time_rdtime] = sys_time_rdtime,
   [SYS_setickets] = sys_setickets,
   [SYS_pmc] = sys_pmc,
+  [SYS_open] = sys_open,
+  [SYS_close] = sys_close,
+  [SYS_fstat] = sys_fstat,
+  [SYS_dup] = sys_dup,
+  [SYS_link] = sys_link,
+  [SYS_unlink] = sys_unlink,
+  [SYS_mkdir] = sys_mkdir,
+  [SYS_chdir] = sys_chdir,
+  [SYS_mknod] = sys_mknod,
+  [SYS_sync] = sys_sync,
+  [SYS_crash_at] = sys_crash_at,
 };
 
 void

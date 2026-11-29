@@ -19,6 +19,22 @@ memcpy(void *dst, const void *src, uint n)
   return dst;
 }
 
+void *
+memmove(void *dst, const void *src, uint n)
+{
+  char *d = dst;
+  const char *s = src;
+  if (s < d && s + n > d) {
+    while (n) {
+      n--;
+      d[n] = s[n];
+    }
+  } else {
+    memcpy(dst, src, n);
+  }
+  return dst;
+}
+
 int
 memcmp(const void *a, const void *b, uint n)
 {

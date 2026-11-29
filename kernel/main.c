@@ -35,6 +35,10 @@ main(void)
   plicinit();
   plicinithart();
   procinit();
+  binit();
+  iinit();
+  fileinit();
+  virtio_disk_init();
 #ifdef LAB4_SELFTEST
   schedselftest();
 #endif

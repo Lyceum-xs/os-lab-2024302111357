@@ -1,0 +1,63 @@
+o.s.l.a.b. .s.i.d.=.2.0.2.4.3.0.2.1.1.1.3.5.7. .m.o.d.9.7.=.0.x.3.2.
+.LOG recovery n=0 replay=0
+FS exec /sh from disk PASS
+DUMP-PAGETABLE begin
+L2 va=0x0 pa=0x87f9e000 perm=----
+L1 va=0x0 pa=0x87f9d000 perm=----
+LEAF va=0x0 pa=0x87f9f000 perm=r-xu
+LEAF va=0x1000 pa=0x87f9c000 perm=rw-u
+LEAF va=0x4000 pa=0x87f9b000 perm=rw-u
+L2 va=0x3fc0000000 pa=0x87fa1000 perm=----
+L1 va=0x3fffe00000 pa=0x87fa0000 perm=----
+LEAF va=0x3fffffe000 pa=0x87fa6000 perm=rw--
+LEAF va=0x3ffffff000 pa=0x80006000 perm=r-x-
+DUMP-PAGETABLE end
+sh> pid=1 name=sh sz=0x5000 free=32502
+DUMP-PAGETABLE begin
+L2 va=0x0 pa=0x87f9e000 perm=----
+L1 va=0x0 pa=0x87f9d000 perm=----
+LEAF va=0x0 pa=0x87f9f000 perm=r-xu
+LEAF va=0x1000 pa=0x87f9c000 perm=rw-u
+LEAF va=0x4000 pa=0x87f9b000 perm=rw-u
+L2 va=0x3fc0000000 pa=0x87fa1000 perm=----
+L1 va=0x3fffe00000 pa=0x87fa0000 perm=----
+LEAF va=0x3fffffe000 pa=0x87fa6000 perm=rw--
+LEAF va=0x3ffffff000 pa=0x80006000 perm=r-x-
+DUMP-PAGETABLE end
+PROC pid=1 name=sh state=SLEEPING tickets=4 cpu=0 slice=0 pass=0x1f4000000000
+fstest
+FSTEST metadata link delayed-unlink PASS
+FSTEST largefile PASS blocks=16
+FSTEST largefile PASS blocks=268
+FSTEST directories cwd inheritance PASS
+FSTEST descriptors dup fork exec limits PASS
+hi: user program running, pid=5
+FSTEST ELF validation and copied-disk-exec PASS
+balloc: out of blocks
+FSTEST disk-full reclaim PASS blocks=1727
+FSTEST all PASS
+sh> fstest
+FSTEST metadata link delayed-unlink PASS
+FSTEST largefile PASS blocks=16
+FSTEST largefile PASS blocks=268
+FSTEST directories cwd inheritance PASS
+FSTEST descriptors dup fork exec limits PASS
+hi: user program running, pid=9
+FSTEST ELF validation and copied-disk-exec PASS
+balloc: out of blocks
+FSTEST disk-full reclaim PASS blocks=1727
+FSTEST all PASS
+sh> pid=1 name=sh sz=0x5000 free=32502
+DUMP-PAGETABLE begin
+L2 va=0x0 pa=0x87f9e000 perm=----
+L1 va=0x0 pa=0x87f9d000 perm=----
+LEAF va=0x0 pa=0x87f9f000 perm=r-xu
+LEAF va=0x1000 pa=0x87f9c000 perm=r--u
+LEAF va=0x4000 pa=0x87f9b000 perm=rw-u
+L2 va=0x3fc0000000 pa=0x87fa1000 perm=----
+L1 va=0x3fffe00000 pa=0x87fa0000 perm=----
+LEAF va=0x3fffffe000 pa=0x87fa6000 perm=rw--
+LEAF va=0x3ffffff000 pa=0x80006000 perm=r-x-
+DUMP-PAGETABLE end
+PROC pid=1 name=sh QEMU: Terminated
+
