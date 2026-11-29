@@ -3,6 +3,8 @@
 *.asm
 *.sym
 fs.img
+user/_*
+mkfs/mkfs
 kernel/kernel
 user-flat/
 kernel/userimg.S

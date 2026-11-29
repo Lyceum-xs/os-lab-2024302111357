@@ -3,7 +3,7 @@
 #include "defs.h"
 
 void
-initlock(struct spinlock *lk, const char *name)
+initlock(struct spinlock *lk, char *name)
 {
   lk->locked = 0;
   lk->name = name;

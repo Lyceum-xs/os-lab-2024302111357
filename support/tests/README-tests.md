@@ -1,33 +1,30 @@
-# lab5 课程用户态测试集（课程组提供 · 评分参考）
+# lab6 课程用户态测试集（课程组提供 · 评分参考）
 
-> 版本：v2（2026-11，随 lab5 增量包 v2 修订：新增 `echo.c` 参数栈规整与 16 字节对齐校验程序；提供支持空格分词的 `gifts/user/sh.c` 与 `gifts/Makefile.upgrade`；补充前置能力清单、`cowpair` 计数机制说明及 `LAB5_COW_BUDGET` 单进程记账建议）。
+> 版本：v2（2026-11，随 lab6 增量包 v2 修订：补齐 `cat.c` 与 `crashtest.c` 六阶段断电驱动；统一 `crashmap.md` 与 `support/crash.c` 的 Stage `0..5` 编号及延迟武装机制；修正 `Makefile.upgrade` 的精简 ELF 打包规则与 VirtIO v2 启动参数）。
 
-## 一、构建方式
+## 一、构建与接入方式
 
-与 lab2–lab4 相同的内嵌构建方式：
-
-1. 将本目录的 `zerocopy.c`、`cowpair.c`、`echo.c` 拷贝到 `user/`；
-2. 将 `gifts/kernel/syscall.h`、`gifts/user/user.h`、`gifts/user/usys.pl`、`gifts/user/sh.c` 覆盖到工程对应目录（新增 `SYS_pmc = 26` 及支持空格分词传参的最小 Shell）；
-3. 在 `Makefile` 的 `UPROGS` 中追加 `zerocopy cowpair echo`（见增量包 `gifts/Makefile.upgrade`）。
+1. 将 `gifts/kernel/` 下的预置头文件与 `virtio_disk.c` 拷入 `kernel/`，将 `gifts/mkfs/mkfs.c` 拷入 `mkfs/`，用 `gifts/user/{user.h,usys.pl}` 与 `gifts/kernel/syscall.h` 覆盖对应文件（新增 `SYS_crash_at = 27`）；
+2. 将 `support/crash.c` 拷入 `kernel/crash.c`，可按需选用 `support/scaffold/` 下的参考脚手架拷入 `kernel/` 并补全 `TODO(lab6)`；
+3. 将本目录的 `fsstress.c`、`cat.c`、`crashtest.c` 拷入 `user/`，参照 `gifts/Makefile.upgrade` 将 `UPROGS += fsstress cat crashtest`、`user/_%` 精简 ELF 规则、`mkfs/mkfs` 规则、`fs.img` 规则及 `QEMUOPTS_FS` 并入 `Makefile`。
 
 ## 二、前置能力清单
 
-以下能力全部实现后再运行对应测试：
+以下能力全部就绪后再运行对应测试：
 
-| 能力 | 最小语义 | 依赖它的测试 | 缺失时的现象 |
+| 能力模块 | 最小语义要求 | 依赖它的测试 | 缺失时的典型现象 |
 | :--- | :--- | :--- | :--- |
-| 物理页引用计数与 `kfree` 归零回收 | `kalloc` 置计数为 `1`；`kfree` 递减计数，仅当计数归 `0` 时执行 `memset(pa, 0x5a, PGSIZE)` 并归还空闲池 | 全部 | 共享物理页被提前覆写 `0x5a` 导致子进程或 Shell 崩溃 |
-| `uvmcopy` 只读共享与 `cow_alloc` 写缺页分离 | 父子可写页均清除 `PTE_W` 并置 `PTE_COW`（跳过 `PTE_V == 0` 保护页），刷新 TLB；`usertrap` 捕获 `scause == 15` 分离页面；`refcnt == 1` 时原地恢复 `PTE_W`（不计入 `pmc(0)`） | `cowpair`、`zerocopy` | `sh` 在 `fork()` 返回后首次写栈即触发 `scause = 15` 被终止，或 `cowpair` 的 `copies delta` 大于 `2` |
-| `copyout` 与 `uvm_check_range` 识别 `PTE_COW` | 内核态写用户缓冲区前，若目标页 `PTE_W == 0` 且带 `PTE_COW`，先调用 `cow_alloc` 分离物理页 | `sh` 交互与全部测试 | `sh` 首次 `fork()` 后 `.bss` 段 `buf` 页变为 COW 只读，下一轮 `gets(buf)` 调用 `read` 返回 `-1` 导致 `sh` 死循环 |
-| `pmc(which)`（`SYS_pmc = 26`） | `pmc(0)` 返回开机以来实际分配新页并拷贝的 COW 次数；`pmc(1)` 返回当前 `refcnt > 1` 的共享物理页数 | `zerocopy`、`cowpair` | 链接失败或报计数断言失败 |
-| `exec` 参数栈规整装配 | 提取 `argv[]` 字符串压入新用户栈顶，设置 `ustack[argc] = 0` 哨兵与 16 字节对齐 `sp`，设置 `tf->a1 = sp` 并由 `kexec` 返回 `argc`（写入 `tf->a0`） | `echo hi` | `echo hi` 报 `T5-3 FAIL: invalid argc=0` 或未对齐错误 |
+| 内核 MMIO 映射与磁盘中断转发 | `kvminit` 恒等映射 `VIRTIO0`（`0x10001000`）与 `TEST_DEVICE_PA`（`0x100000`）；`trap.c` 开启并转发 `VIRTIO0_IRQ`（中断号 `1`）至 `virtio_disk_intr()` | 全部 | 启动首次读写磁盘触发 S 态页异常，或睡眠在 `virtio_disk_rw` 永久挂起 |
+| 块缓存与替换策略（`bio.c`） | 管理 `LAB6_BUF_SLOTS` 个槽位，执行 `LAB6_REPLACE_POLICY` 淘汰策略；脏块淘汰前必须先同步写回磁盘；提供 `bpin`/`bunpin` | 全部 | 淘汰后文件内容损坏，或并发读写读到陈旧数据 |
+| 写前日志与准入控制（`log.c`） | 四步提交协议（写日志块 $\to$ 写提交头 $\to$ 原位安装 $\to$ 清零日志头）；`log_write` 同事务重复写合并吸收并通过 `bpin` 锁定脏块；`begin_op` 按 `LOG_PIN_CAP = min(LAB6_BUF_SLOTS - 3, LAB6_LOG_BLOCKS)` 控制在途固定块上限 | `fsstress`、`crashtest` | 4 进程并发 `fsstress` 耗尽缓存槽位触发 `panic("bget: no buffers")` |
+| 启动恢复与受控断电钩子 | 首进程 `forkret()` 调用 `fsinit(ROOTDEV)` 触发 `recover_from_log()`；在 `log.c` 的 5 个关键点接入 `crash_should_fire(1..5)` | `crashtest`、`cat` | 在 `main()` 关中断阶段调用 `fsinit` 触发 `panic("sched locks")`，或断电重启后文件状态不符合原子性 |
+| 目录路径、文件描述符与 ELF `exec` | 实现 `bmap`（含一级间接块）、`itrunc`、`iput`、`dirlookup`/`dirlink`、`namex`、`sys_open`/`link`/`unlink` 及从 `fs.img` 加载 ELF 程序并装配 `argv` 用户栈 | `sh` 启动、`fsstress`、前序回归 | 无法从 `/sh` 启动，或 `fsstress` 报 `T1 FAIL` |
 
-## 三、测试与判据
+## 三、测试命令与判据
 
 | 测试命令 | 测试覆盖范围 | 通过标准 |
 | :--- | :--- | :--- |
-| `zerocopy` | `fork` 后立即 `exec("hi")` 的延迟拷贝断言 | 实际物理页复制增量 `delta <= 2`，打印 `T5-1 PASS: fork-immediately-exec ~zero copy` |
-| `cowpair` | 父子配对写入、数据隔离与 `refcnt == 1` 原地复用对账 | 共享计数大于 `0`、父子读回各自数据无串扰、栈页与堆页合计触发恰好 `2` 次物理页复制（`delta == 2`），打印 `T5-2 PASS: pair-write exact 2 copies, data isolated` |
-| `echo hi` | `exec` 用户栈 `argc`/`argv` 装配、哨兵与 16 字节对齐校验 | 第一行打印 `hi`，第二行打印 `T5-3 PASS: argc=2 argv[0]=echo aligned` |
-
-说明：`LAB5_COW_BUDGET` 复制配额耗尽后的降级行为建议按**单进程**累计拷贝次数统计，并在达到阈值时采取“打印一次内核告警后继续完成拷贝”的容错降级策略，避免中断 `lab4` 的 `bench` 多轮并发回归测试。
+| `fsstress` | 3 个并发子进程各自创建、多轮写入与读回校验，叠加 `link` / `unlink` 计数一致性检验 | 打印 `T1 PASS: concurrent rw + link/unlink consistent` |
+| `crashtest 0` ～ `crashtest 2` | 提交标记（`write_head`）落盘前的三个阶段模拟断电重启，随后运行 `cat crashfile` | 重启后不重放未提交事务，`cat crashfile` 输出 `OLD-CONTENT` |
+| `crashtest 3` ～ `crashtest 5` | 提交标记刚落盘、原位安装半途、原位安装完成未清头三个阶段断电重启，随后运行 `cat crashfile` | 重启后 `recover_from_log` 幂等重放日志，`cat crashfile` 输出 `STAGE-3/4/5-COMMITTED` |
+| 自编综合测试（如 `fstest`） | 跨 12 KB 一级间接块大文件（如 16 KB）读写与删除回收、单事务同块多次修改日志吸收、`mkdir`/`chdir` | 大文件逐字节校验一致，删除后重复创建不耗尽磁盘块 |

@@ -20,6 +20,7 @@ UPROGS += alt stride_cases schededge
 UPROGS += ioedge
 UPROGS += zerocopy cowpair echo
 UPROGS += cowtest
+UPROGS += fsstress cat crashtest
 ULIB = user-flat/ulib.o user-flat/printf.o user-flat/usys.o user-flat/common.o user-flat/sh_input.o
 
 .DEFAULT_GOAL := kernel/kernel
@@ -89,8 +90,19 @@ kernel/userimg.S: Makefile support/build_images.py $(addprefix user-flat/,$(UPRO
 test: kernel/kernel
 	$(PYTHON) support/test_lab3.py
 
-fs.img:
-	dd if=/dev/zero of=$@ bs=1024 count=1024
+HOSTCC ?= cc
+QEMUOPTS_FS = -global virtio-mmio.force-legacy=false \
+              -drive file=fs.img,if=none,format=raw,id=x0 \
+              -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+user/_%: user-flat/%.elf
+	$(OBJCOPY) -S $< $@
+
+mkfs/mkfs: mkfs/mkfs.c kernel/fs.h kernel/param.h kernel/types.h kernel/stat.h kernel/course_sid.h
+	$(HOSTCC) -Wall -Werror -I. -o $@ $<
+
+fs.img: mkfs/mkfs $(addprefix user/_,$(UPROGS))
+	./mkfs/mkfs $@ $(addprefix user/_,$(UPROGS))
 
 test-uart: kernel/kernel fs.img
 	$(PYTHON) support/inject_uart.py --tree . --script support/storm.txt --log inject_uart.log
