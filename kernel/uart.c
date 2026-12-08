@@ -1,6 +1,10 @@
 #include "types.h"
 #include "memlayout.h"
 #include "defs.h"
+#include "spinlock.h"
+
+/* Also used by banner(), before uartinit(). */
+static struct spinlock uart_tx_lock = { .name = "uart-tx" };
 
 #define RHR 0
 #define THR 0
@@ -36,9 +40,14 @@ uartinit(void)
 void
 uartputc_sync(int c)
 {
+  int locking = !__atomic_load_n(&panicking, __ATOMIC_RELAXED);
+  if (locking)
+    acquire(&uart_tx_lock);
   while ((read_reg(LSR) & LSR_TX_IDLE) == 0)
     ;
   write_reg(THR, (uchar)c);
+  if (locking)
+    release(&uart_tx_lock);
 }
 
 int

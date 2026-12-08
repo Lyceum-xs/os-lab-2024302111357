@@ -14,6 +14,12 @@ void
 trapinit(void)
 {
   initlock(&tickslock, "ticks");
+  trapinithart();
+}
+
+void
+trapinithart(void)
+{
   w_stvec((uint64)kernelvec);
 }
 
@@ -21,10 +27,12 @@ void
 timerintr(void)
 {
   w_stimecmp(r_time() + 100000);
-  acquire(&tickslock);
-  ticks++;
-  wakeup(&ticks);
-  release(&tickslock);
+  if (cpuid() == 0) {
+    acquire(&tickslock);
+    ticks++;
+    wakeup(&ticks);
+    release(&tickslock);
+  }
 }
 
 int

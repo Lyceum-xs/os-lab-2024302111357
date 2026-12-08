@@ -1,6 +1,14 @@
 #include <stdarg.h>
+#ifdef __riscv
+#include "types.h"
+#include "riscv.h"
+#include "spinlock.h"
+#include "defs.h"
 
+static struct { struct spinlock lock; } pr = { .lock = { .name = "printf" } };
+#endif
 void consputc(int c);
+int panicking;
 
 static void
 printint(long long value, int base, int sign)
@@ -51,6 +59,11 @@ vprintf(const char *fmt, va_list ap)
 {
   int c;
   const char *s;
+#ifdef __riscv
+  int locking = !__atomic_load_n(&panicking, __ATOMIC_RELAXED);
+  if (locking)
+    acquire(&pr.lock);
+#endif
 
   for (; (c = *fmt) != 0; fmt++) {
     if (c != '%') {
@@ -77,6 +90,10 @@ vprintf(const char *fmt, va_list ap)
       consputc(c);
     }
   }
+#ifdef __riscv
+  if (locking)
+    release(&pr.lock);
+#endif
 }
 
 void
@@ -92,6 +109,10 @@ printf(const char *fmt, ...)
 void
 panic(const char *msg)
 {
+#ifdef __riscv
+  intr_off();
+#endif
+  __atomic_store_n(&panicking, 1, __ATOMIC_RELAXED);
   printf("panic: %s\n", msg);
   for (;;)
     ;

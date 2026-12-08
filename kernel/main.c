@@ -5,6 +5,9 @@
 #include "defs.h"
 #include "pagetable.h"
 
+/* Nonzero .data is restored before any hart resumes after a warm reset. */
+static int started = 1;
+
 static void
 banner(void)
 {
@@ -20,6 +23,14 @@ banner(void)
 void
 main(void)
 {
+  if (cpuid() != 0) {
+    while (__atomic_load_n(&started, __ATOMIC_ACQUIRE) != 2)
+      ;
+    kvminithart();
+    trapinithart();
+    plicinithart();
+    scheduler();
+  }
   banner();
   consoleinit();
   trapinit();
@@ -43,5 +54,6 @@ main(void)
   schedselftest();
 #endif
   userinit();
+  __atomic_store_n(&started, 2, __ATOMIC_RELEASE);
   scheduler();
 }

@@ -8,12 +8,13 @@
 #include "defs.h"
 
 #define LEAF (PTE_R | PTE_W | PTE_X)
-/* RSW bit belongs to this single-core, non-preemptible kernel transaction. */
+/* A process owns its page table exclusively during mapping transactions. */
 #define PTE_NEW (1UL << 9)
 #if LAB5_REFCNT_SCHEME != 1
 #error This implementation uses the personal global-array reference scheme.
 #endif
 pagetable_t kernel_pagetable;
+static struct spinlock cow_lock = { .name = "cow" };
 extern char trampoline[], kernel_text_end[];
 
 static pte_t *
@@ -279,24 +280,29 @@ uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
 int
 cow_alloc(pagetable_t table, uint64 va)
 {
+  int result = -1, warn_pid = 0;
+  acquire(&cow_lock);
   pte_t *pte = walk(table, va, 0);
   if (!pte || ((*pte & (PTE_V | PTE_U)) != (PTE_V | PTE_U)) ||
       !(*pte & LEAF))
-    return -1;
-  if (*pte & PTE_W)
-    return 0;
+    goto done;
+  if (*pte & PTE_W) {
+    result = 0;
+    goto done;
+  }
   if (!(*pte & PTE_COW))
-    return -1;
+    goto done;
   uint64 old = PTE2PA(*pte);
   uint flags = (PTE_FLAGS(*pte) & ~PTE_COW) | PTE_W;
   if (kref_get(old) == 1) {
     *pte = PA2PTE(old) | flags;
     sfence_vma();
-    return 0;
+    result = 0;
+    goto done;
   }
   void *page = kalloc();
   if (!page)
-    return -1;
+    goto done;
   memcpy(page, (void *)old, PGSIZE);
   *pte = PA2PTE(page) | flags;
   sfence_vma();
@@ -306,10 +312,15 @@ cow_alloc(pagetable_t table, uint64 va)
   if (p && p->pagetable == table) {
     p->cow_copies++;
     if (p->cow_copies == LAB5_COW_BUDGET)
-      printf("[cow] pid=%d reached LAB5_COW_BUDGET=%d, downgrade: continue copying\n",
-             p->pid, LAB5_COW_BUDGET);
+      warn_pid = p->pid;
   }
-  return 0;
+  result = 0;
+done:
+  release(&cow_lock);
+  if (warn_pid)
+    printf("[cow] pid=%d reached LAB5_COW_BUDGET=%d, downgrade: continue copying\n",
+           warn_pid, LAB5_COW_BUDGET);
+  return result;
 }
 
 int

@@ -75,6 +75,7 @@ struct proc {
   int tickets_set;
   uint64 stride;
   uint64 pass;
+  uint64 pass_epoch;
   uint64 kstack_top;
   struct trapframe *tf;
   pagetable_t pagetable;

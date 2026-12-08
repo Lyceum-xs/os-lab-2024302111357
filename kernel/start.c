@@ -1,10 +1,11 @@
 #include "types.h"
 #include "course_sid.h"
+#include "param.h"
 #include "riscv.h"
 
 void main(void);
 
-__attribute__((aligned(16))) char stack0[1024 * LAB1_STACK_KB];
+__attribute__((aligned(16))) char stack0[1024 * LAB1_STACK_KB * NCPU];
 
 void
 start(void)

@@ -4,6 +4,7 @@ OBJCOPY = riscv64-unknown-elf-objcopy
 NM = riscv64-unknown-elf-nm
 PYTHON = python3
 QEMU = qemu-system-riscv64
+CPUS ?= 1
 CFLAGS = -Wall -Werror -O -std=gnu99 -mcmodel=medany -ffreestanding \
          -nostdlib -fno-common -ggdb -march=rv64gc -fno-stack-protector \
          -fno-pie -msmall-data-limit=0 -MMD -MP
@@ -64,7 +65,7 @@ kernel/%.o: kernel/%.S
 	$(CC) $(CFLAGS) -Ikernel -c -o $@ $<
 
 qemu: kernel/kernel fs.img
-	$(QEMU) -machine virt -bios none -kernel kernel/kernel -m 128M -smp 1 -nographic $(QEMUOPTS_FS)
+	$(QEMU) -machine virt -bios none -kernel kernel/kernel -m 128M -smp $(CPUS) -nographic $(QEMUOPTS_FS)
 
 user/usys.S: user/usys.pl kernel/syscall.h
 	perl user/usys.pl > $@

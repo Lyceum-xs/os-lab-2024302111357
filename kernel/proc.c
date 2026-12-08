@@ -15,11 +15,11 @@
 struct proc proc_table[NPROC];
 struct cpu cpus[NCPU];
 static uchar kstacks[NPROC][KSTACK_SIZE] __attribute__((aligned(16)));
-static struct spinlock wait_lock, pid_lock;
+static struct spinlock wait_lock, pid_lock, vtime_lock;
 static struct proc *initproc;
 static int nextpid = 1;
-/* Single-core scheduler clock; access only with interrupts disabled. */
-static uint64 virtual_time;
+/* Leaf lock: never acquire a process lock while holding vtime_lock. */
+static uint64 virtual_time, vtime_epoch, vtime_base;
 extern char trampoline[], userret[];
 
 typedef char check_tf_a0[__builtin_offsetof(struct trapframe, a0) == 112 ? 1 : -1];
@@ -34,8 +34,7 @@ forkret(void)
   static int first = 1;
   struct proc *p = myproc();
   release(&p->lock);
-  if (first) {
-    first = 0;
+  if (__atomic_exchange_n(&first, 0, __ATOMIC_ACQ_REL)) {
     intr_on();
 #ifdef LAB6_SELFTEST
     bio_selftest();
@@ -91,6 +90,7 @@ freeproc(struct proc *p)
   p->tickets = 1;
   p->tickets_set = 0;
   p->stride = p->pass = 0;
+  p->pass_epoch = 0;
   p->sz = p->heap_base = 0;
   p->chan = 0;
   memset(&p->context, 0, sizeof(p->context));
@@ -103,6 +103,7 @@ procinit(void)
 {
   initlock(&wait_lock, "wait");
   initlock(&pid_lock, "pid");
+  initlock(&vtime_lock, "vtime");
   for (int i = 0; i < NPROC; i++) {
     memset(&proc_table[i], 0, sizeof(proc_table[i]));
     initlock(&proc_table[i].lock, "proc");
@@ -149,7 +150,10 @@ allocproc(void)
     release(&pid_lock);
     p->tickets = 1;
     p->stride = STRIDE_SCALE;
+    acquire(&vtime_lock);
     p->pass = virtual_time;
+    p->pass_epoch = vtime_epoch;
+    release(&vtime_lock);
     p->tf = kalloc();
     if (!p->tf || !(p->pagetable = uvmcreate((uint64)p->tf))) {
       freeproc(p);
@@ -175,36 +179,74 @@ userinit(void)
 }
 
 static void
+sync_pass(struct proc *p)
+{
+  /* Both p->lock and vtime_lock held. Sleeping processes can skip epochs. */
+  if (p->pass_epoch != vtime_epoch) {
+    p->pass = p->pass_epoch + 1 == vtime_epoch && p->pass > vtime_base
+      ? p->pass - vtime_base : 0;
+    p->pass_epoch = vtime_epoch;
+  }
+}
+
+static void
 normalize_passes(void)
 {
-  if (virtual_time < (1ULL << 60))
+  acquire(&vtime_lock);
+  if (virtual_time < (1ULL << 60)) {
+    release(&vtime_lock);
     return;
+  }
+  vtime_base = virtual_time;
+  vtime_epoch++;
+  virtual_time = 0;
+  release(&vtime_lock);
   for (int i = 0; i < NPROC; i++) {
     struct proc *p = &proc_table[i];
     acquire(&p->lock);
-    p->pass = p->pass > virtual_time ? p->pass - virtual_time : 0;
+    acquire(&vtime_lock);
+    sync_pass(p);
+    release(&vtime_lock);
     release(&p->lock);
   }
-  virtual_time = 0;
 }
 
 static struct proc *
 chooseproc(struct cpu *c)
 {
+restart:;
   struct proc *chosen = 0;
   uint64 best = ~0ULL;
+  uint64 running_floor = ~0ULL;
   int next = 0;
+  acquire(&vtime_lock);
+  uint64 epoch = vtime_epoch;
+  release(&vtime_lock);
   for (int offset = 0; offset < NPROC; offset++) {
     int i = (c->rr_idx + offset) % NPROC;
     struct proc *p = &proc_table[i];
     acquire(&p->lock);
+    acquire(&vtime_lock);
+    sync_pass(p);
+    int retry = epoch != vtime_epoch;
+    release(&vtime_lock);
+    if (retry) {
+      release(&p->lock);
+      goto restart;
+    }
     if (p->state == RUNNABLE && (!chosen || p->pass < best)) {
       chosen = p;
       best = p->pass;
       next = (i + 1) % NPROC;
     }
+    if (p->state == RUNNING && p->pass < running_floor)
+      running_floor = p->pass;
     release(&p->lock);
   }
+  /* Preserve ticket shares across harts, even with fewer jobs than CPUs.
+     An idle hart waits if dispatch would overtake an in-flight stride. */
+  if (best > running_floor)
+    return 0;
   if (chosen)
     c->rr_idx = next;
   return chosen;
@@ -221,10 +263,16 @@ scheduler(void)
     struct proc *chosen = chooseproc(c);
     if (chosen) {
       acquire(&chosen->lock);
-      if (chosen->state != RUNNABLE)
-        panic("scheduler candidate");
-      virtual_time = chosen->pass;
+      if (chosen->state != RUNNABLE) {
+        release(&chosen->lock);
+        continue;
+      }
+      acquire(&vtime_lock);
+      sync_pass(chosen);
+      if (virtual_time < chosen->pass)
+        virtual_time = chosen->pass;
       chosen->pass += chosen->stride;
+      release(&vtime_lock);
       c->proc = chosen;
       chosen->state = RUNNING;
       chosen->last_slice_ticks = 0;
@@ -290,8 +338,11 @@ wakeup(void *chan)
       continue;
     acquire(&p->lock);
     if (p->state == SLEEPING && p->chan == chan) {
+      acquire(&vtime_lock);
+      sync_pass(p);
       if (p->pass < virtual_time)
         p->pass = virtual_time;
+      release(&vtime_lock);
       p->state = RUNNABLE;
     }
     release(&p->lock);
@@ -432,13 +483,18 @@ growproc(int n)
 void
 procdump(void)
 {
-  struct proc *p = myproc();
+  struct proc *self = myproc();
+  struct proc *p = self;
   if (!p)
     p = initproc;
   if (p && p->pagetable) {
     acquire(&p->lock);
     printf("pid=%d name=%s sz=%x free=%d\n", p->pid, p->name, p->sz, kfreepages());
-    dump_pagetable(p->pagetable);
+    /* A remote RUNNING process can change its PTEs without p->lock. */
+    if (p == self || p->state != RUNNING)
+      dump_pagetable(p->pagetable);
+    else
+      printf("DUMP-PAGETABLE begin\nDUMP-PAGETABLE end\n");
     release(&p->lock);
   }
   static const char *states[] = {"UNUSED", "USED", "SLEEPING", "RUNNABLE", "RUNNING", "ZOMBIE"};
@@ -471,8 +527,11 @@ kkill(int pid)
     if (p->pid == pid && p != initproc && p->state != UNUSED && p->state != ZOMBIE) {
       p->killed = 1;
       if (p->state == SLEEPING) {
+        acquire(&vtime_lock);
+        sync_pass(p);
         if (p->pass < virtual_time)
           p->pass = virtual_time;
+        release(&vtime_lock);
         p->state = RUNNABLE;
       }
       release(&p->lock);
@@ -504,7 +563,10 @@ proc_exec_policy(struct proc *p)
   if (!p->tickets_set)
     p->tickets = !strcmp(p->name, "sh") ? 4 : !strcmp(p->name, "spin") ? 2 : 1;
   p->stride = STRIDE_SCALE / p->tickets;
+  acquire(&vtime_lock);
   p->pass = virtual_time;
+  p->pass_epoch = vtime_epoch;
+  release(&vtime_lock);
 }
 
 int
@@ -517,7 +579,10 @@ ksetickets(int value)
   p->tickets = value;
   p->tickets_set = 1;
   p->stride = STRIDE_SCALE / value;
+  acquire(&vtime_lock);
   p->pass = virtual_time;
+  p->pass_epoch = vtime_epoch;
+  release(&vtime_lock);
   release(&p->lock);
   return 0;
 }
@@ -577,8 +642,10 @@ schedselftest(void)
     struct proc *chosen = chooseproc(c);
     policy_check(chosen != 0, "policy pick");
     acquire(&chosen->lock);
+    acquire(&vtime_lock);
     virtual_time = chosen->pass;
     chosen->pass += chosen->stride;
+    release(&vtime_lock);
     for (int i = 0; i < 3; i++)
       if (chosen == p[i])
         counts[i]++;
@@ -613,7 +680,9 @@ schedselftest(void)
   c->proc = 0;
 
   uint64 floor = (1ULL << 60) + 100;
+  acquire(&vtime_lock);
   virtual_time = floor;
+  release(&vtime_lock);
   acquire(&p[0]->lock);
   p[0]->state = SLEEPING;
   p[0]->chan = p;
