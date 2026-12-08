@@ -24,6 +24,7 @@ struct {
   struct spinlock lock;
   struct file file[NFILE];
 } ftable;
+static struct sleeplock offset_locks[NFILE];
 
 static int
 console_dev_read(int user_dst, uint64 dst, int n)
@@ -43,6 +44,8 @@ void
 fileinit(void)
 {
   initlock(&ftable.lock, "ftable");
+  for (int i = 0; i < NFILE; i++)
+    initsleeplock(&offset_locks[i], "file offset");
   devsw[CONSOLE].read = console_dev_read;
   devsw[CONSOLE].write = console_dev_write;
 }
@@ -130,10 +133,12 @@ fileread(struct file *f, uint64 addr, int n)
 
   if (f->readable == 0)
     return -1;
+  if (f->type == FD_DEVICE &&
+      (f->major < 0 || f->major >= NDEV || !devsw[f->major].read))
+    return -1;
+  acquiresleep(&offset_locks[f - ftable.file]);
 
   if (f->type == FD_DEVICE) {
-    if (f->major < 0 || f->major >= NDEV || !devsw[f->major].read)
-      return -1;
     r = devsw[f->major].read(1, addr, n);
   } else if (f->type == FD_INODE) {
     ilock(f->ip);
@@ -144,6 +149,7 @@ fileread(struct file *f, uint64 addr, int n)
     panic("fileread");
   }
 
+  releasesleep(&offset_locks[f - ftable.file]);
   return r;
 }
 
@@ -156,10 +162,12 @@ filewrite(struct file *f, uint64 addr, int n)
 
   if (f->writable == 0)
     return -1;
+  if (f->type == FD_DEVICE &&
+      (f->major < 0 || f->major >= NDEV || !devsw[f->major].write))
+    return -1;
+  acquiresleep(&offset_locks[f - ftable.file]);
 
   if (f->type == FD_DEVICE) {
-    if (f->major < 0 || f->major >= NDEV || !devsw[f->major].write)
-      return -1;
     ret = devsw[f->major].write(1, addr, n);
   } else if (f->type == FD_INODE) {
     int max = ((OP_MAX_BLOCKS - 1 - 1 - 2) / 2) * BSIZE;
@@ -191,5 +199,6 @@ filewrite(struct file *f, uint64 addr, int n)
     panic("filewrite");
   }
 
+  releasesleep(&offset_locks[f - ftable.file]);
   return ret;
 }
